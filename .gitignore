@@ -1,0 +1,28 @@
+# Secrets and credential exports
+.env
+.env.*
+*credentials*.env
+*token*
+*.pem
+*.key
+*.p12
+*.pfx
+wazuh-install-files.tar
+
+# Raw telemetry and bulky lab artifacts
+*.log
+*.evtx
+*.pcap
+*.pcapng
+*.msi
+*.iso
+*.vmdk
+*.vmx
+*.vmsn
+*.vmem
+
+# Local exports and screenshots
+exports/
+screenshots/
+evidence/raw/
+
