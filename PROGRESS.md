@@ -22,7 +22,7 @@ The selected benchmark is the CIS Windows 11 Enterprise benchmark, but the endpo
 
 ### Next actions
 
-- [ ] Confirm the monitored directories configured for FIM.
+- [x] Confirm the monitored directories configured for FIM.
 - [ ] Make a harmless test file change and verify that Wazuh records it.
 - [ ] Review SCA failures and select a small set of applicable, low-risk remediations.
 - [ ] Check for Avast events in Windows Application logs and verify whether Wazuh already receives them.
@@ -33,22 +33,29 @@ The selected benchmark is the CIS Windows 11 Enterprise benchmark, but the endpo
 Use one note block for each task. Add the actual date when you work on it, then update the checkbox above when the task is complete.
 
 ```markdown
-## YYYY-MM-DD — Confirm FIM monitored directories
+## 2026-12-30 — Confirm FIM monitored directories
 
 ### Goal
 - Identify which Windows folders the Wazuh agent currently monitors for file changes.
 
 ### Work completed
-- Not started.
+- Reviewed the Wazuh File Integrity Monitoring dashboard and its monitored-directories list for agent Tama (001).
 
 ### Evidence / result
-- Not recorded yet.
+- The dashboard lists these six monitored paths:
+  - `C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Startup`
+  - `C:\Windows`
+  - `C:\Windows\System32`
+  - `C:\Windows\System32\drivers\etc`
+  - `C:\Windows\System32\Wbem`
+  - `C:\Windows\System32\WindowsPowerShell\v1.0`
+- FIM Inventory showed 38 file records. The Findings tab reported no file changes for this agent in the selected last-24-hours window.
 
 ### Issues and decisions
-- Not recorded yet.
+- The empty Findings view means no changes were found in the selected time range; it does not test whether a new change will be detected.
 
 ### Next actions
-- [ ] Inspect the agent's FIM configuration and record the monitored paths.
+- [ ] Make a harmless test file change inside one monitored directory and verify that Wazuh records it.
 ```
 
 ```markdown
